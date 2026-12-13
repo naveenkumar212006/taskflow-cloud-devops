@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow — Smart Task Management Workspace</title>
+    <link rel="icon" type="image/png" href="assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <div class="app-shell">
+      <!-- Sidebar -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+          <div class="brand-lockup">
+            <img src="assets/logo.png" alt="TaskFlow Logo" />
+            <div>
+              <span class="brand-name">TaskFlow</span>
+              <span class="brand-sub">Smart Workspace</span>
+            </div>
+          </div>
+          <button id="closeSidebarBtn" class="btn btn-ghost btn-icon mobile-menu-btn" style="color: #94a3b8">
+            &times;
+          </button>
+        </div>
+
+        <div class="sidebar-section-label">Workspace</div>
+        <nav class="nav-list" id="workspaceNav">
+          <button class="nav-item active" data-nav="all">
+            <span class="nav-item-left"><span>&#9783;</span> All Tasks</span>
+            <span class="nav-badge" id="navCountAll">0</span>
+          </button>
+          <button class="nav-item" data-nav="focus">
+            <span class="nav-item-left"><span>&#9889;</span> Smart Focus</span>
+            <span class="nav-badge" id="navCountActive">0</span>
+          </button>
+          <button class="nav-item" data-nav="today">
+            <span class="nav-item-left"><span>&#128197;</span> Due Today</span>
+            <span class="nav-badge" id="navCountToday">0</span>
+          </button>
+          <button class="nav-item" data-nav="done">
+            <span class="nav-item-left"><span>&#10003;</span> Completed</span>
+            <span class="nav-badge" id="navCountDone">0</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-section-label">Categories</div>
+        <nav class="nav-list" id="categoryNav">
+          <button class="nav-item" data-category="Work">
+            <span class="nav-item-left"><span class="cat-dot" style="background: #6366f1"></span> Work</span>
+            <span class="nav-badge" data-cat-count="Work">0</span>
+          </button>
+          <button class="nav-item" data-category="Engineering">
+            <span class="nav-item-left"><span class="cat-dot" style="background: #06b6d4"></span> Engineering</span>
+            <span class="nav-badge" data-cat-count="Engineering">0</span>
+          </button>
+          <button class="nav-item" data-category="Design">
+            <span class="nav-item-left"><span class="cat-dot" style="background: #ec4899"></span> Design</span>
+            <span class="nav-badge" data-cat-count="Design">0</span>
+          </button>
+          <button class="nav-item" data-category="Marketing">
+            <span class="nav-item-left"><span class="cat-dot" style="background: #f59e0b"></span> Marketing</span>
+            <span class="nav-badge" data-cat-count="Marketing">0</span>
+          </button>
+          <button class="nav-item" data-category="Personal">
+            <span class="nav-item-left"><span class="cat-dot" style="background: #10b981"></span> Personal</span>
+            <span class="nav-badge" data-cat-count="Personal">0</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-pulse">
+          <div class="pulse-header">
+            <span>Completion Pulse</span>
+            <span id="pulsePercent">0%</span>
+          </div>
+          <div class="pulse-bar">
+            <div class="pulse-fill" id="pulseFill"></div>
+          </div>
+          <div class="pulse-meta" id="pulseMeta">0 hrs estimated remaining</div>
+        </div>
+
+        <div class="sidebar-user">
+          <div class="user-info">
+            <div class="user-avatar" id="userAvatar">TF</div>
+            <div style="min-width: 0">
+              <div class="user-name" id="userName">Loading...</div>
+              <div class="user-email" id="userEmail">...</div>
+            </div>
+          </div>
+          <button id="logoutBtn" class="btn btn-ghost btn-sm" style="color: #cbd5e1" title="Sign out">
+            Sign out
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="openSidebarBtn" class="btn btn-secondary btn-icon mobile-menu-btn" aria-label="Open menu">
+              &#9776;
+            </button>
+            <div>
+              <h1 class="page-title" id="workspaceTitle">All Tasks</h1>
+              <p class="page-subtitle" id="workspaceSubtitle">
+                Organize, prioritize, and execute with clarity
+              </p>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <div class="search-box">
+              <span class="search-icon">&#128269;</span>
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Search tasks, tags..."
+                aria-label="Search tasks"
+              />
+              <span class="kbd-hint">/</span>
+            </div>
+
+            <div class="view-switcher" role="group" aria-label="View mode">
+              <button class="view-btn active" data-view="board">Board</button>
+              <button class="view-btn" data-view="list">List</button>
+              <button class="view-btn" data-view="focus">Focus</button>
+            </div>
+
+            <button id="themeToggleBtn" class="btn btn-secondary btn-icon" title="Toggle theme">
+              &#9790;
+            </button>
+
+            <button id="newTaskBtn" class="btn btn-primary">+ New Task</button>
+          </div>
+        </header>
+
+        <div class="workspace-body">
+          <!-- KPI Stats -->
+          <section class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Active Tasks</span>
+                <span class="kpi-icon" style="background: var(--brand-50); color: var(--brand-600)">&#9881;</span>
+              </div>
+              <div class="kpi-value" id="statActive">0</div>
+              <div class="kpi-foot" id="statTotalFoot">0 total in workspace</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Completion Rate</span>
+                <span class="kpi-icon" style="background: var(--success-bg); color: var(--success-text)">&#10003;</span>
+              </div>
+              <div class="kpi-value" id="statRate">0%</div>
+              <div class="kpi-foot" id="statDoneFoot">0 completed</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Due Today</span>
+                <span class="kpi-icon" style="background: var(--warning-bg); color: var(--warning-text)">&#128197;</span>
+              </div>
+              <div class="kpi-value" id="statDueToday">0</div>
+              <div class="kpi-foot">Scheduled for today</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Overdue</span>
+                <span class="kpi-icon" style="background: var(--danger-bg); color: var(--danger-text)">!</span>
+              </div>
+              <div class="kpi-value" id="statOverdue">0</div>
+              <div class="kpi-foot">Needs immediate attention</div>
+            </article>
+          </section>
+
+          <!-- Smart Insights Strip -->
+          <section id="insightsStrip" class="insights-strip"></section>
+
+          <!-- Filter & Sort Toolbar -->
+          <section class="toolbar">
+            <div class="filter-pills" id="statusFilterPills">
+              <button class="pill-btn active" data-status="all">All</button>
+              <button class="pill-btn" data-status="todo">To Do</button>
+              <button class="pill-btn" data-status="in_progress">In Progress</button>
+              <button class="pill-btn" data-status="review">In Review</button>
+              <button class="pill-btn" data-status="done">Done</button>
+            </div>
+
+            <div class="toolbar-controls">
+              <select id="priorityFilter" class="select-sm" aria-label="Filter by priority">
+                <option value="all">Priority: All</option>
+                <option value="urgent">Urgent</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+
+              <select id="categoryFilter" class="select-sm" aria-label="Filter by category">
+                <option value="all">Category: All</option>
+                <option value="Work">Work</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Design">Design</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Personal">Personal</option>
+                <option value="Other">Other</option>
+              </select>
+
+              <select id="sortSelect" class="select-sm" aria-label="Sort tasks">
+                <option value="smart">Sort: Smart Score</option>
+                <option value="dueDate">Sort: Due Date</option>
+                <option value="priority">Sort: Priority</option>
+                <option value="createdAt">Sort: Newest</option>
+              </select>
+
+              <button id="clearCompletedBtn" class="btn btn-secondary btn-sm">
+                Clear Completed
+              </button>
+            </div>
+          </section>
+
+          <!-- Workspace Views -->
+          <section id="boardView" class="kanban-board"></section>
+          <section id="listView" class="hidden"></section>
+          <section id="focusView" class="hidden"></section>
+        </div>
+      </div>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="taskModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="modalTitle">Create New Task</h3>
+          <button id="closeModalBtn" class="btn btn-ghost btn-icon" aria-label="Close modal">
+            &times;
+          </button>
+        </div>
+
+        <form id="taskForm">
+          <input type="hidden" id="taskId" />
+
+          <div class="form-group">
+            <label class="form-label" for="taskTitle">Task Title *</label>
+            <input
+              class="form-control"
+              type="text"
+              id="taskTitle"
+              placeholder="e.g., Ship authentication rate limiter"
+              required
+              maxlength="160"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="taskDescription">Description</label>
+            <textarea
+              class="form-control"
+              id="taskDescription"
+              rows="3"
+              placeholder="Add acceptance criteria, links, or context..."
+              maxlength="2000"
+            ></textarea>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="taskStatus">Status</label>
+              <select class="form-control" id="taskStatus">
+                <option value="todo">To Do</option>
+                <option value="in_progress">In Progress</option>
+                <option value="review">In Review</option>
+                <option value="done">Done</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="taskPriority">Priority</label>
+              <select class="form-control" id="taskPriority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+                <option value="urgent">Urgent</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="taskCategory">Category</label>
+              <select class="form-control" id="taskCategory">
+                <option value="Work">Work</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Design">Design</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Personal">Personal</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="taskDueDate">Due Date</label>
+              <input class="form-control" type="date" id="taskDueDate" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="taskEstimate">Estimated Effort (minutes)</label>
+              <input
+                class="form-control"
+                type="number"
+                id="taskEstimate"
+                min="5"
+                max="1440"
+                step="5"
+                value="30"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="taskTags">Tags (comma-separated)</label>
+              <input
+                class="form-control"
+                type="text"
+                id="taskTags"
+                placeholder="sprint, api, urgent"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Subtasks Checklist</label>
+            <div class="subtask-editor-row">
+              <input
+                class="form-control"
+                type="text"
+                id="newSubtaskInput"
+                placeholder="Add a subtask step..."
+              />
+              <button type="button" id="addSubtaskBtn" class="btn btn-secondary">Add</button>
+            </div>
+            <div id="subtaskList" class="subtask-items"></div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" id="cancelModalBtn" class="btn btn-secondary">Cancel</button>
+            <button type="submit" id="saveTaskBtn" class="btn btn-primary">Save Task</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/app.js"></script>
+    <script src="js/tasks.js"></script>
+  </body>
+</html>

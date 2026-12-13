@@ -1,0 +1,30 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: taskflow-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  taskflow-app:
+    build:
+      context: ..
+      dockerfile: devops/Dockerfile
+    container_name: taskflow-app
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+    ports:
+      - "5001:5001"
+    environment:
+      - NODE_ENV=production
+      - PORT=5001
+      - DB_TYPE=mongodb
+      - MONGO_URI=mongodb://mongodb:27017/taskflow
+      - JWT_SECRET=${JWT_SECRET:-change_this_production_secret}
+      - JWT_EXPIRES_IN=7d
+
+volumes:
+  mongo_data:

@@ -1,0 +1,56 @@
+pipeline {
+  agent any
+
+  environment {
+    IMAGE_NAME = 'taskflow-app'
+    IMAGE_TAG = "${env.BUILD_NUMBER ?: 'latest'}"
+  }
+
+  stages {
+    stage('Checkout') {
+      steps {
+        checkout scm
+      }
+    }
+
+    stage('Install Backend Dependencies') {
+      steps {
+        dir('backend') {
+          sh 'npm ci'
+        }
+      }
+    }
+
+    stage('Run Automated Tests') {
+      steps {
+        dir('backend') {
+          sh 'npm test'
+        }
+      }
+    }
+
+    stage('Build Docker Image') {
+      steps {
+        sh "docker build -f devops/Dockerfile -t ${IMAGE_NAME}:${IMAGE_TAG} ."
+      }
+    }
+
+    stage('Verify Container Health') {
+      steps {
+        sh '''
+          docker rm -f taskflow-ci-check || true
+          docker run -d --name taskflow-ci-check -p 5055:5001 -e DB_TYPE=sqlite -e SQLITE_PATH=:memory: ${IMAGE_NAME}:${IMAGE_TAG}
+          sleep 3
+          curl -fsS http://localhost:5055/api/health
+          docker rm -f taskflow-ci-check
+        '''
+      }
+    }
+  }
+
+  post {
+    always {
+      cleanWs()
+    }
+  }
+}

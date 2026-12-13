@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account — TaskFlow Smart Task Management</title>
+    <link rel="icon" type="image/png" href="assets/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="auth-page">
+      <section class="auth-hero">
+        <div class="auth-brand">
+          <img src="assets/logo.png" alt="TaskFlow Logo" />
+          <span class="auth-brand-title">TaskFlow</span>
+        </div>
+
+        <div class="auth-hero-body">
+          <div class="auth-pill">Get Started in Seconds</div>
+          <h1>Plan smarter. Execute faster. Stay calm.</h1>
+          <p>
+            Create your private TaskFlow workspace to organize sprints, personal milestones, and
+            daily focus queues with zero friction.
+          </p>
+
+          <div class="auth-features">
+            <div class="auth-feature-item">
+              <div class="auth-feature-icon">&#128274;</div>
+              <div>
+                <strong>Secure JWT Authentication</strong>
+                <span>Your tasks and workflows stay isolated and protected per account.</span>
+              </div>
+            </div>
+            <div class="auth-feature-item">
+              <div class="auth-feature-icon">&#9201;</div>
+              <div>
+                <strong>Built-in Focus Timer</strong>
+                <span>Pick your highest Smart Score task and start a 25-minute deep-work sprint.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-hero-footer">
+          TaskFlow &copy; 2026 &middot; Smart Task Management Application
+        </div>
+      </section>
+
+      <section class="auth-form-side">
+        <div class="auth-card">
+          <div class="auth-card-header">
+            <h2>Create your account</h2>
+            <p>Start organizing your work with TaskFlow.</p>
+          </div>
+
+          <div id="authAlert" class="alert alert-error hidden" role="alert"></div>
+
+          <form id="registerForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="name">Full Name</label>
+              <input
+                class="form-control"
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Alex Morgan"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address</label>
+              <input
+                class="form-control"
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@company.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="password">Password</label>
+              <div class="password-wrapper">
+                <input
+                  class="form-control"
+                  type="password"
+                  id="password"
+                  name="password"
+                  placeholder="Minimum 6 characters"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  data-toggle-password="password"
+                  aria-label="Toggle password visibility"
+                >
+                  Show
+                </button>
+              </div>
+              <div class="password-strength" id="passwordStrength">
+                <div class="strength-bar">
+                  <div class="strength-fill" id="strengthFill"></div>
+                </div>
+                <span class="strength-label" id="strengthLabel">Weak</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="confirmPassword">Confirm Password</label>
+              <input
+                class="form-control"
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                placeholder="Re-enter your password"
+                autocomplete="new-password"
+                required
+              />
+            </div>
+
+            <button
+              type="submit"
+              id="registerSubmitBtn"
+              class="btn btn-primary"
+              style="width: 100%"
+            >
+              Create Account
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            Already have an account? <a href="login.html">Sign in</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>
